@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================== -->
+    <!-- Mail Template: Retention Alert (used as reference/fallback)         -->
+    <!-- The actual email body is built dynamically in Python, but this      -->
+    <!-- template can be used for manual sending or customization.           -->
+    <!-- ================================================================== -->
+    <record id="mail_template_retention_alert" model="mail.template">
+        <field name="name">Rétention Client : Alerte Score Bas</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">🚨 Alerte Rétention - {{ object.name }} (Score: {{ object.retention_score }}/100)</field>
+        <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+                <div style="background: linear-gradient(135deg, #dc3545, #fd7e14); padding: 20px; border-radius: 10px 10px 0 0;">
+                    <h2 style="color: white; margin: 0;">🚨 Alerte Rétention Client</h2>
+                </div>
+                <div style="background: #ffffff; padding: 20px; border: 1px solid #ddd; border-top: none; border-radius: 0 0 10px 10px;">
+                    <p>Bonjour,</p>
+                    <p>
+                        Le score de rétention du client <strong>{{ object.name }}</strong>
+                        est actuellement à
+                        <span style="background-color: #dc3545; color: white; padding: 2px 10px; border-radius: 12px; font-weight: bold;">
+                            {{ object.retention_score }}/100
+                        </span>
+                    </p>
+
+                    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 8px; border: 1px solid #dee2e6; font-weight: bold;">Score Actuel</td>
+                            <td style="padding: 8px; border: 1px solid #dee2e6;">{{ object.retention_score }}/100</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 8px; border: 1px solid #dee2e6; font-weight: bold;">Score Précédent</td>
+                            <td style="padding: 8px; border: 1px solid #dee2e6;">{{ object.previous_retention_score }}/100</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 8px; border: 1px solid #dee2e6; font-weight: bold;">Niveau</td>
+                            <td style="padding: 8px; border: 1px solid #dee2e6;">{{ object.retention_level }}</td>
+                        </tr>
+                    </table>
+
+                    <div style="padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107; margin-top: 15px;">
+                        <strong>💡 Action recommandée :</strong>
+                        Planifiez un appel de courtoisie avec ce client dans les 48 heures.
+                    </div>
+
+                    <p style="margin-top: 20px; color: #6c757d; font-size: 12px;">
+                        Ce message a été généré automatiquement par le module Rétention Client.
+                    </p>
+                </div>
+            </div>
+        </field>
+        <field name="lang">{{ object.lang }}</field>
+        <field name="auto_delete">True</field>
+    </record>
+
+</odoo>

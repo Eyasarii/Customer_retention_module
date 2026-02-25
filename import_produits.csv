@@ -1,0 +1,13 @@
+name,list_price,standard_price,type,categ_id/name,default_code,description_sale
+"Pack Maintenance Annuelle",2500.00,800.00,service,"Services","SRV-MAINT-001","Contrat de maintenance annuelle - Support technique et mises à jour inclus"
+"Licence Logiciel Pro",1200.00,200.00,service,"Services","SRV-LIC-001","Licence annuelle logiciel professionnel - 1 utilisateur"
+"Formation Équipe (1 jour)",950.00,300.00,service,"Services","SRV-FORM-001","Formation professionnelle sur site - 1 journée complète (8h)"
+"Consultation Expert (heure)",150.00,50.00,service,"Services","SRV-CONSULT-001","Consultation avec un expert - facturation à l'heure"
+"Serveur Cloud Standard",89.00,30.00,service,"Services","SRV-CLOUD-001","Hébergement cloud mensuel - 50 Go stockage - 99.9% uptime"
+"Ordinateur Portable Pro",1450.00,950.00,consu,"Matériel Informatique","MAT-LAPTOP-001","Laptop professionnel 15 pouces - 16Go RAM - 512Go SSD"
+"Écran Moniteur 27 pouces",380.00,220.00,consu,"Matériel Informatique","MAT-ECRAN-001","Moniteur IPS 27 pouces QHD - Pivot et hauteur réglable"
+"Imprimante Multifonction",650.00,400.00,consu,"Matériel Informatique","MAT-IMP-001","Imprimante laser couleur - Scanner - Copieur - Wi-Fi"
+"Pack Fournitures Bureau",45.00,18.00,consu,"Fournitures","FOUR-PACK-001","Pack complet : ramettes papier, stylos, classeurs, post-it"
+"Cartouches Encre (lot 4)",120.00,65.00,consu,"Fournitures","FOUR-ENCRE-001","Lot de 4 cartouches compatibles - Noir, Cyan, Magenta, Jaune"
+"Câble Réseau Cat6 (50m)",35.00,12.00,consu,"Matériel Informatique","MAT-CABLE-001","Câble Ethernet RJ45 Cat6 - 50 mètres - Blindé"
+"Audit Sécurité IT",3500.00,1200.00,service,"Services","SRV-AUDIT-001","Audit complet de sécurité informatique - Rapport détaillé inclus"
