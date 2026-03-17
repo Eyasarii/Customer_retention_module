@@ -2,12 +2,12 @@
 <odoo>
 
     <!-- ================================================================== -->
-    <!-- CRON 1: Daily Score Recomputation                                   -->
-    <!-- Runs every day at 2:00 AM to update all retention scores            -->
+    <!-- CRON 1: Recalcul quotidien des scores                               -->
+    <!-- Tous les jours — Appelle customer_retention.client                  -->
     <!-- ================================================================== -->
     <record id="cron_compute_retention_scores" model="ir.cron">
         <field name="name">Rétention : Recalcul quotidien des scores</field>
-        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="model_id" ref="model_customer_retention_client"/>
         <field name="state">code</field>
         <field name="code">model._cron_compute_all_retention_scores()</field>
         <field name="interval_number">1</field>
@@ -18,12 +18,12 @@
     </record>
 
     <!-- ================================================================== -->
-    <!-- CRON 2: Weekly Alert Email                                          -->
-    <!-- Runs every Monday to send retention alert emails to sales managers  -->
+    <!-- CRON 2: Alerte hebdomadaire par email                               -->
+    <!-- Tous les 7 jours — Appelle customer_retention.client                -->
     <!-- ================================================================== -->
     <record id="cron_send_retention_alerts" model="ir.cron">
         <field name="name">Rétention : Alerte hebdomadaire par email</field>
-        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="model_id" ref="model_customer_retention_client"/>
         <field name="state">code</field>
         <field name="code">model._cron_send_retention_alerts()</field>
         <field name="interval_number">7</field>

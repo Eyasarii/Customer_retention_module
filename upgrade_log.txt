@@ -1,0 +1,308 @@
+﻿docker : 
+time="2026-03-06T12:43:00+01:00" 
+level=warning msg="C:\\odoo-docker\\docke
+r-compose.yml: `version` is obsolete"
+At line:1 char:1
++ docker compose run --rm web odoo -d 
+"fidelisation_client.db" -u custo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecifi 
+   ed: (time="2026-03-0...n` is obsolet  
+  e":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComm 
+   andError
+ 
+ Container odoo-docker-db-1  Running
+2026-03-06 11:43:01,792 1 INFO ? odoo: 
+Odoo version 17.0-20260217 
+2026-03-06 11:43:01,793 1 INFO ? odoo: 
+Using configuration file at 
+/etc/odoo/odoo.conf 
+2026-03-06 11:43:01,793 1 INFO ? odoo: 
+addons paths: ['/usr/lib/python3/dist-pac
+kages/odoo/addons', 
+'/var/lib/odoo/addons/17.0', 
+'/mnt/extra-addons'] 
+2026-03-06 11:43:01,793 1 INFO ? odoo: 
+database: odoo@db:5432 
+2026-03-06 11:43:01,899 1 INFO ? odoo.add
+ons.base.models.ir_actions_report: Will 
+use the Wkhtmltopdf binary at 
+/usr/local/bin/wkhtmltopdf 
+2026-03-06 11:43:02,076 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading 1 
+modules... 
+2026-03-06 11:43:02,082 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: 1 modules loaded 
+in 0.01s, 0 queries (+0 extra) 
+2026-03-06 11:43:02,102 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: updating modules 
+list 
+2026-03-06 11:43:02,106 1 INFO 
+fidelisation_client.db 
+odoo.addons.base.models.ir_module: ALLOW 
+access to module.update_list on [] to 
+user __system__ #1 via n/a 
+2026-03-06 11:43:03,087 1 INFO 
+fidelisation_client.db 
+odoo.addons.base.models.ir_module: ALLOW 
+access to module.button_upgrade on 
+['Customer Retention'] to user 
+__system__ #1 via n/a 
+2026-03-06 11:43:03,087 1 INFO 
+fidelisation_client.db 
+odoo.addons.base.models.ir_module: ALLOW 
+access to module.update_list on 
+['Customer Retention'] to user 
+__system__ #1 via n/a 
+2026-03-06 11:43:03,618 1 INFO 
+fidelisation_client.db 
+odoo.addons.base.models.ir_module: ALLOW 
+access to module.button_install on [] to 
+user __system__ #1 via n/a 
+2026-03-06 11:43:03,647 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading 63 
+modules... 
+2026-03-06 11:43:03,827 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: Loading module 
+customer_retention (23/63) 
+2026-03-06 11:43:03,963 1 INFO 
+fidelisation_client.db 
+odoo.modules.registry: module 
+customer_retention: creating or updating 
+database tables 
+2026-03-06 11:43:04,030 1 INFO 
+fidelisation_client.db odoo.schema: 
+Table 'retention_score': unable to set 
+NOT NULL on column 'client_id' 
+<string>:11: (ERROR/3) Unexpected 
+indentation.
+<string>:12: (WARNING/2) Block quote 
+ends without a blank line; unexpected 
+unindent.
+2026-03-06 11:43:04,132 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading customer_re
+tention/security/retention_security.xml 
+2026-03-06 11:43:04,214 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading customer_re
+tention/security/ir.model.access.csv 
+2026-03-06 11:43:04,646 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading customer_re
+tention/data/mail_template_data.xml 
+2026-03-06 11:43:04,657 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading 
+customer_retention/data/cron_data.xml 
+2026-03-06 11:43:04,695 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading customer_re
+tention/views/retention_score_views.xml 
+2026-03-06 11:43:04,755 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading customer_re
+tention/views/retention_alert_views.xml 
+2026-03-06 11:43:04,792 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading customer_re
+tention/views/res_partner_views.xml 
+2026-03-06 11:43:04,837 1 INFO 
+fidelisation_client.db 
+odoo.modules.loading: loading customer_re
+tention/views/retention_dashboard_views.x
+ml 
+2026-03-06 11:43:04,852 1 WARNING 
+fidelisation_client.db 
+odoo.modules.loading: Transient module 
+states were reset 
+2026-03-06 11:43:04,853 1 ERROR 
+fidelisation_client.db 
+odoo.modules.registry: Failed to load 
+registry 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/registry.py", line 110, in new
+    odoo.modules.load_modules(registry, 
+force_demo, status, update_module)
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 481, in 
+load_modules
+    processed_modules += 
+load_marked_modules(env, graph,
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 366, in 
+load_marked_modules
+    loaded, processed = 
+load_module_graph(
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 229, in 
+load_module_graph
+    load_data(env, idref, mode, 
+kind='data', package=package)
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 73, in 
+load_data
+    tools.convert_file(env, 
+package.name, filename, idref, mode, 
+noupdate, kind)
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 682, in 
+convert_file
+    convert_xml_import(env, module, fp, 
+idref, mode, noupdate)
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 748, in 
+convert_xml_import
+    obj.parse(doc.getroot())
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 668, in parse
+    self._tag_root(de)
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 621, in 
+_tag_root
+    raise ParseError(msg) from None  # 
+Restart with "--log-handler 
+odoo.tools.convert:DEBUG" for complete 
+traceback
+odoo.tools.convert.ParseError: while 
+parsing /mnt/extra-addons/customer_retent
+ion/views/retention_dashboard_views.xml:8
+Error while validating view near:
+
+                            <div 
+class="o_kanban_primary_left">
+                                <strong 
+t-field="record.client_id"/>
+                                <div><t 
+t-esc="record.score"/> pts</div>
+                            </div>
+                            <div 
+class="o_kanban_secondary_bottom">
+
+Forbidden owl directive used in arch 
+(t-field).
+
+View error context:
+{'file': '/mnt/extra-addons/customer_rete
+ntion/views/retention_dashboard_views.xml
+',
+ 'line': 7,
+ 'name': 
+'retention.score.kanban.dashboard',
+ 'view': ir.ui.view(1072,),
+ 'view.model': 'retention.score',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 
+'view_retention_score_kanban_dashboard'}
+
+2026-03-06 11:43:04,854 1 CRITICAL 
+fidelisation_client.db 
+odoo.service.server: Failed to 
+initialize database 
+`fidelisation_client.db`. 
+Traceback (most recent call last):
+  File "/usr/lib/python3/dist-packages/od
+oo/service/server.py", line 1374, in 
+preload_registries
+    registry = Registry.new(dbname, 
+update_module=update_module)
+  File "<decorator-gen-16>", line 2, in 
+new
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/func.py", line 87, in locked
+    return func(inst, *args, **kwargs)
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/registry.py", line 110, in new
+    odoo.modules.load_modules(registry, 
+force_demo, status, update_module)
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 481, in 
+load_modules
+    processed_modules += 
+load_marked_modules(env, graph,
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 366, in 
+load_marked_modules
+    loaded, processed = 
+load_module_graph(
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 229, in 
+load_module_graph
+    load_data(env, idref, mode, 
+kind='data', package=package)
+  File "/usr/lib/python3/dist-packages/od
+oo/modules/loading.py", line 73, in 
+load_data
+    tools.convert_file(env, 
+package.name, filename, idref, mode, 
+noupdate, kind)
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 682, in 
+convert_file
+    convert_xml_import(env, module, fp, 
+idref, mode, noupdate)
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 748, in 
+convert_xml_import
+    obj.parse(doc.getroot())
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 668, in parse
+    self._tag_root(de)
+  File "/usr/lib/python3/dist-packages/od
+oo/tools/convert.py", line 621, in 
+_tag_root
+    raise ParseError(msg) from None  # 
+Restart with "--log-handler 
+odoo.tools.convert:DEBUG" for complete 
+traceback
+odoo.tools.convert.ParseError: while 
+parsing /mnt/extra-addons/customer_retent
+ion/views/retention_dashboard_views.xml:8
+Error while validating view near:
+
+                            <div 
+class="o_kanban_primary_left">
+                                <strong 
+t-field="record.client_id"/>
+                                <div><t 
+t-esc="record.score"/> pts</div>
+                            </div>
+                            <div 
+class="o_kanban_secondary_bottom">
+
+Forbidden owl directive used in arch 
+(t-field).
+
+View error context:
+{'file': '/mnt/extra-addons/customer_rete
+ntion/views/retention_dashboard_views.xml
+',
+ 'line': 7,
+ 'name': 
+'retention.score.kanban.dashboard',
+ 'view': ir.ui.view(1072,),
+ 'view.model': 'retention.score',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 
+'view_retention_score_kanban_dashboard'}
+
+2026-03-06 11:43:04,854 1 INFO 
+fidelisation_client.db 
+odoo.service.server: Initiating shutdown 
+2026-03-06 11:43:04,854 1 INFO 
+fidelisation_client.db 
+odoo.service.server: Hit CTRL-C again or 
+send a second signal to force the 
+shutdown. 
+2026-03-06 11:43:04,855 1 INFO 
+fidelisation_client.db odoo.sql_db: 
+ConnectionPool(used=0/count=0/max=64): 
+Closed 1 connections  

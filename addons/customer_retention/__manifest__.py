@@ -42,7 +42,14 @@
     'data': [
         'data/mail_template_data.xml',
         'data/cron_data.xml',
+        # partner extension & dashboards
         'views/res_partner_views.xml',
+        # custom dashboard definition
+        'views/retention_dashboard_views.xml',
+        # scores and alerts views and actions
+        'views/retention_score_views.xml',
+        'views/retention_alert_views.xml',
+        'views/client_product_views.xml',
     ],
     'installable': True,
     'application': True,

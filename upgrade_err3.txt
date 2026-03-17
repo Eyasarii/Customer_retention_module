@@ -1,0 +1,16 @@
+﻿docker : 
+time="2026-03-06T12:45:41+01:00" 
+level=warning msg="C:\\odoo-docker\\docke
+r-compose.yml: `version` is obsolete"
+At line:1 char:1
++ docker compose run --rm web odoo -d 
+"fidelisation_client.db" -u custo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecifi 
+   ed: (time="2026-03-0...n` is obsolet  
+  e":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeComm 
+   andError
+ 
+ Container odoo-docker-db-1  Running

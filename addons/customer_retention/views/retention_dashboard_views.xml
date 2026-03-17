@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ================================================================ -->
+    <!-- Dashboard customisé sur le modèle retention.score               -->
+    <!-- ================================================================ -->
+
+    <record id="view_retention_score_kanban_dashboard" model="ir.ui.view">
+        <field name="name">retention.score.kanban.dashboard</field>
+        <field name="model">retention.score</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_dashboard o_retention_dashboard">
+                <field name="client_id"/>
+                <field name="score"/>
+                <field name="level"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click" style="padding: 10px;">
+                            <div class="o_kanban_primary_left">
+                                <strong><field name="client_id"/></strong>
+                                <div><field name="score"/> pts</div>
+                            </div>
+                            <div class="o_kanban_secondary_bottom">
+                                <field name="level" widget="badge"
+                                       decoration-danger="level == 'critical'"
+                                       decoration-warning="level == 'warning'"
+                                       decoration-success="level == 'ambassador'"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_retention_score_graph" model="ir.ui.view">
+        <field name="name">retention.score.graph</field>
+        <field name="model">retention.score</field>
+        <field name="arch" type="xml">
+            <graph string="Répartition par niveau" type="bar">
+                <field name="level"/>
+                <field name="score"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_retention_dashboard_custom" model="ir.actions.act_window">
+        <field name="name">Tableau de bord Rétention</field>
+        <field name="res_model">retention.score</field>
+        <field name="view_mode">kanban,graph,tree,form</field>
+        <field name="view_id" ref="view_retention_score_kanban_dashboard"/>
+        <field name="search_view_id" ref="view_retention_score_search"/>
+        <field name="groups_id" eval="[(6,0,[ref('customer_retention.group_retention_manager')])]"/>
+    </record>
+
+    <menuitem id="menu_retention_dashboard_custom"
+              name="📈 Mon Dashboard"
+              parent="menu_retention_root"
+              action="action_retention_dashboard_custom"
+              sequence="5"
+              groups="customer_retention.group_retention_manager"/>
+
+</odoo>

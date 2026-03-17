@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================================== -->
+    <!-- RETENTION SCORE — KANBAN VIEW (Dashboard de Crise)                  -->
+    <!-- ================================================================== -->
+    <record id="view_retention_score_kanban" model="ir.ui.view">
+        <field name="name">retention.score.kanban</field>
+        <field name="model">retention.score</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="level" class="o_kanban_small_column" quick_create="false">
+                <field name="client_id"/>
+                <field name="score"/>
+                <field name="level"/>
+                <field name="trend"/>
+                <field name="overdue_invoice_count"/>
+                <field name="days_since_last_order"/>
+                <field name="active_opportunity_count"/>
+                <field name="total_revenue"/>
+                <progressbar field="level"
+                    colors='{"critical": "danger", "warning": "warning", "stable": "muted", "ambassador": "success"}'/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="client_id"/>
+                                </strong>
+
+                                <!-- Score Badge -->
+                                <div class="mt-1">
+                                    <t t-if="record.score.raw_value &lt; 20">
+                                        <span class="badge rounded-pill text-bg-danger fw-bold">
+                                            🔴 <field name="score"/>/100
+                                        </span>
+                                    </t>
+                                    <t t-elif="record.score.raw_value &lt; 50">
+                                        <span class="badge rounded-pill text-bg-warning fw-bold">
+                                            🟠 <field name="score"/>/100
+                                        </span>
+                                    </t>
+                                    <t t-elif="record.score.raw_value &lt;= 80">
+                                        <span class="badge rounded-pill text-bg-info fw-bold">
+                                            🟡 <field name="score"/>/100
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span class="badge rounded-pill text-bg-success fw-bold">
+                                            🟢 <field name="score"/>/100
+                                        </span>
+                                    </t>
+
+                                    <!-- Trend -->
+                                    <t t-if="record.trend.raw_value === 'up'">
+                                        <span class="badge text-bg-success ms-1">↗ Hausse</span>
+                                    </t>
+                                    <t t-elif="record.trend.raw_value === 'down'">
+                                        <span class="badge text-bg-danger ms-1">↘ Baisse</span>
+                                    </t>
+                                </div>
+
+                                <!-- Indicators -->
+                                <div class="mt-2 small text-muted">
+                                    <div t-if="record.overdue_invoice_count.raw_value > 0">
+                                        <span class="text-danger fw-bold">
+                                            ⚠ <field name="overdue_invoice_count"/> facture(s) en retard
+                                        </span>
+                                    </div>
+                                    <div>
+                                        📦 Dernière cmd :
+                                        <t t-if="record.days_since_last_order.raw_value &lt; 999">
+                                            il y a <field name="days_since_last_order"/> jours
+                                        </t>
+                                        <t t-else="">
+                                            <span class="text-danger">Aucune</span>
+                                        </t>
+                                    </div>
+                                    <div t-if="record.active_opportunity_count.raw_value > 0">
+                                        🎯 <field name="active_opportunity_count"/> opportunité(s)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ================================================================== -->
+    <!-- RETENTION SCORE — TREE VIEW                                         -->
+    <!-- ================================================================== -->
+    <record id="view_retention_score_tree" model="ir.ui.view">
+        <field name="name">retention.score.tree</field>
+        <field name="model">retention.score</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="score &lt; 20"
+                  decoration-warning="score &gt;= 20 and score &lt; 50"
+                  decoration-success="score &gt; 80"
+                  default_order="score asc">
+                <field name="client_id"/>
+                <field name="score" string="Score"
+                       widget="progressbar"
+                       options="{'max_value': 100}"/>
+                <field name="level" string="Niveau"
+                       widget="badge"
+                       decoration-danger="level == 'critical'"
+                       decoration-warning="level == 'warning'"
+                       decoration-success="level == 'ambassador'"/>
+                <field name="trend" string="Tendance"
+                       widget="badge"
+                       decoration-danger="trend == 'down'"
+                       decoration-success="trend == 'up'"/>
+                <field name="days_since_last_order" string="Dernière Cmd"/>
+                <field name="overdue_invoice_count" string="Fact. en retard"/>
+                <field name="overdue_invoice_amount" string="Montant retard"
+                       widget="monetary"/>
+                <field name="total_revenue" string="CA Total"
+                       widget="monetary"/>
+                <field name="order_count_12m" string="Cmd 12 mois"/>
+                <field name="active_opportunity_count" string="Opp."/>
+                <field name="score_date" string="Dernière Maj"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- ================================================================== -->
+    <!-- RETENTION SCORE — FORM VIEW                                         -->
+    <!-- ================================================================== -->
+    <record id="view_retention_score_form" model="ir.ui.view">
+        <field name="name">retention.score.form</field>
+        <field name="model">retention.score</field>
+        <field name="arch" type="xml">
+            <form string="Score de Rétention">
+                <header>
+                    <button name="action_recalculate"
+                            type="object"
+                            string="🔄 Recalculer le Score"
+                            class="btn-primary"
+                            groups="customer_retention.group_retention_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="client_id" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="🌡️ Score de Rétention">
+                            <field name="score" widget="progressbar"
+                                   options="{'max_value': 100}"/>
+                            <field name="level" widget="badge"
+                                   decoration-danger="level == 'critical'"
+                                   decoration-warning="level == 'warning'"
+                                   decoration-success="level == 'ambassador'"/>
+                            <field name="trend" widget="badge"
+                                   decoration-danger="trend == 'down'"
+                                   decoration-success="trend == 'up'"/>
+                            <field name="previous_score"/>
+                            <field name="score_date"/>
+                        </group>
+                        <group string="📊 Indicateurs Clés">
+                            <field name="days_since_last_order"/>
+                            <field name="last_order_date"/>
+                            <field name="order_count_12m"/>
+                            <field name="total_revenue" widget="monetary"/>
+                            <field name="overdue_invoice_count"/>
+                            <field name="overdue_invoice_amount" widget="monetary"/>
+                            <field name="active_opportunity_count"/>
+                        </group>
+                    </group>
+                    <group string="📈 Détail du Calcul">
+                        <group>
+                            <field name="score_order_frequency"/>
+                            <field name="score_payment_behavior"/>
+                        </group>
+                        <group>
+                            <field name="score_crm_activity"/>
+                            <field name="score_revenue"/>
+                        </group>
+                    </group>
+                    <group string="📝 Notes">
+                        <field name="note" nolabel="1"
+                               placeholder="Ajoutez vos notes ici..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================================== -->
+    <!-- RETENTION SCORE — SEARCH VIEW                                       -->
+    <!-- ================================================================== -->
+    <record id="view_retention_score_search" model="ir.ui.view">
+        <field name="name">retention.score.search</field>
+        <field name="model">retention.score</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Scores">
+                <field name="client_id" string="Client"/>
+                <field name="score"/>
+                <field name="level"/>
+                <!-- Filtres par niveau -->
+                <filter name="filter_critical" string="🔴 Urgence Absolue"
+                        domain="[('score', '&lt;', 20)]"/>
+                <filter name="filter_warning" string="🟠 À Surveiller"
+                        domain="[('score', '&gt;=', 20), ('score', '&lt;', 50)]"/>
+                <filter name="filter_stable" string="🟡 Stable"
+                        domain="[('score', '&gt;=', 50), ('score', '&lt;=', 80)]"/>
+                <filter name="filter_ambassador" string="🟢 Ambassadeur"
+                        domain="[('score', '&gt;', 80)]"/>
+                <separator/>
+                <filter name="filter_trend_down" string="↘ En baisse"
+                        domain="[('trend', '=', 'down')]"/>
+                <filter name="filter_trend_up" string="↗ En hausse"
+                        domain="[('trend', '=', 'up')]"/>
+                <separator/>
+                <filter name="filter_overdue" string="Factures en retard"
+                        domain="[('overdue_invoice_count', '&gt;', 0)]"/>
+                <!-- Groupements -->
+                <group expand="0" string="Grouper par">
+                    <filter name="group_level" string="Niveau"
+                            context="{'group_by': 'level'}"/>
+                    <filter name="group_trend" string="Tendance"
+                            context="{'group_by': 'trend'}"/>
+                    <filter name="group_client" string="Client"
+                            context="{'group_by': 'client_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================================================================== -->
+    <!-- RETENTION SCORE — WINDOW ACTION                                     -->
+    <!-- ================================================================== -->
+    <record id="action_retention_score" model="ir.actions.act_window">
+        <field name="name">Scores de Rétention</field>
+        <field name="res_model">retention.score</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_retention_score_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucun score de rétention enregistré.
+            </p>
+            <p>
+                Lancez le cron quotidien "Recalcul des scores" pour calculer
+                les scores de tous vos clients.
+            </p>
+        </field>
+    </record>
+
+    <!-- Specific view bindings -->
+    <record id="action_retention_score_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_retention_score_kanban"/>
+        <field name="act_window_id" ref="action_retention_score"/>
+    </record>
+    <record id="action_retention_score_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_retention_score_tree"/>
+        <field name="act_window_id" ref="action_retention_score"/>
+    </record>
+
+</odoo>

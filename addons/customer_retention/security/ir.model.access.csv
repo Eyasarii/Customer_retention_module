@@ -1,1 +1,9 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_retention_score_user,retention.score.user,model_retention_score,group_retention_user,1,0,0,0
+access_retention_score_manager,retention.score.manager,model_retention_score,group_retention_manager,1,1,1,1
+access_retention_alert_user,retention.alert.user,model_retention_alert,group_retention_user,1,0,0,0
+access_retention_alert_manager,retention.alert.manager,model_retention_alert,group_retention_manager,1,1,1,1
+access_client_user,client.user,model_customer_retention_client,group_retention_user,1,0,0,0
+access_client_manager,client.manager,model_customer_retention_client,group_retention_manager,1,1,1,1
+access_produit_user,produit.user,model_customer_retention_produit,group_retention_user,1,0,0,0
+access_produit_manager,produit.manager,model_customer_retention_produit,group_retention_manager,1,1,1,1

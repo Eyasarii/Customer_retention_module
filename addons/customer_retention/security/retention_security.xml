@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_retention" model="ir.module.category">
+        <field name="name">Rétention Client</field>
+        <field name="description">Gestion de la fidélisation et rétention client</field>
+        <field name="sequence">50</field>
+    </record>
+
+    <record id="group_retention_user" model="res.groups">
+        <field name="name">Utilisateur Rétention</field>
+        <field name="category_id" ref="module_category_retention"/>
+        <field name="comment">
+            Peut consulter les scores de rétention et les alertes.
+            Ne peut pas recalculer les scores ni modifier les configurations.
+        </field>
+    </record>
+
+    <record id="group_retention_manager" model="res.groups">
+        <field name="name">Manager Rétention</field>
+        <field name="category_id" ref="module_category_retention"/>
+        <field name="implied_ids" eval="[(4, ref('group_retention_user'))]"/>
+        <field name="comment">
+            Accès complet : peut recalculer les scores, gérer les alertes,
+            configurer les seuils, et recevoir les emails hebdomadaires.
+        </field>
+    </record>
+
+</odoo>

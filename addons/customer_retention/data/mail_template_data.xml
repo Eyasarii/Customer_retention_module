@@ -2,13 +2,12 @@
 <odoo>
 
     <!-- ================================================================== -->
-    <!-- Mail Template: Retention Alert (used as reference/fallback)         -->
-    <!-- The actual email body is built dynamically in Python, but this      -->
-    <!-- template can be used for manual sending or customization.           -->
+    <!-- Mail Template: Retention Alert                                      -->
+    <!-- Modèle basé sur customer_retention.client                           -->
     <!-- ================================================================== -->
     <record id="mail_template_retention_alert" model="mail.template">
         <field name="name">Rétention Client : Alerte Score Bas</field>
-        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="model_id" ref="model_customer_retention_client"/>
         <field name="subject">🚨 Alerte Rétention - {{ object.name }} (Score: {{ object.retention_score }}/100)</field>
         <field name="email_from">{{ (object.company_id.email or user.email) }}</field>
         <field name="body_html" type="html">
@@ -52,7 +51,6 @@
                 </div>
             </div>
         </field>
-        <field name="lang">{{ object.lang }}</field>
         <field name="auto_delete">True</field>
     </record>
 
